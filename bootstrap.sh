@@ -15,6 +15,7 @@ bundle install
 bundle add devise
 bin/rails generate devise:install
 bin/rails generate devise User --skip --no-routes
+git checkout -- test/fixtures/users.yml test/models/user_test.rb
 sleep 1
 bin/rails generate migration AddNameToUsers name:string
 sleep 1
