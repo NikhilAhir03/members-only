@@ -1,0 +1,27 @@
+<% content_for :title, "Secrets" %>
+
+<h1>The clubhouse wall</h1>
+
+<% unless user_signed_in? %>
+  <p class="hint">Only members can see who wrote each secret. <%= link_to "Sign in", new_user_session_path %> to find out.</p>
+<% end %>
+
+<div id="posts">
+  <% @posts.each do |post| %>
+    <article class="post">
+      <h2><%= post.title %></h2>
+      <p><%= post.body %></p>
+      <p class="author">
+        <% if user_signed_in? %>
+          Written by <strong><%= post.user.name %></strong> on <%= post.created_at.to_date.to_fs(:long) %>
+        <% else %>
+          Written by an anonymous member
+        <% end %>
+      </p>
+    </article>
+  <% end %>
+</div>
+
+<% if @posts.empty? %>
+  <p>No secrets yet.</p>
+<% end %>
